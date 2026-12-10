@@ -11,15 +11,18 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
+      # a failure on one version of Node does not cancel the other, so it shows whether it fails everywhere
+      fail-fast: false
       matrix:
-        node-version: [20.x, 22.x]
+        # the supported versions of Node (20 ended in April 2026)
+        node-version: [22.x, 24.x]
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
@@ -38,7 +41,7 @@ jobs:
 
     - name: Keep the traces of failed tests
       if: failure()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: test-results-node-${{ matrix.node-version }}
         path: test-results
