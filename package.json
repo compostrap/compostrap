@@ -53,6 +53,7 @@
 		"./otp-input": "./dist/js/otp-input.js",
 		"./selection": "./dist/js/selection.js",
 		"./sortable": "./dist/js/sortable.js",
+		"./tree": "./dist/js/tree.js",
 		"./datepicker": "./dist/js/datepicker.js",
 		"./chart": "./dist/js/chart.js",
 		"./spinner": "./dist/js/spinner.js",
@@ -66,7 +67,6 @@
 		"bootstrap-icons": "^1.11.0",
 		"chart.js": "^4.6.0",
 		"nanobar": "^0.4.2",
-		"perfect-scrollbar": "^1.5.6",
 		"vanilla-calendar-pro": "^3.4.0"
 	},
 	"peerDependenciesMeta": {
@@ -74,9 +74,6 @@
 			"optional": true
 		},
 		"nanobar": {
-			"optional": true
-		},
-		"perfect-scrollbar": {
 			"optional": true
 		},
 		"vanilla-calendar-pro": {
@@ -92,7 +89,6 @@
 		"bootstrap-icons": "^1.13.2",
 		"chart.js": "^4.6.1",
 		"nanobar": "^0.4.2",
-		"perfect-scrollbar": "^1.5.6",
 		"sass": "^1.97.1",
 		"vanilla-calendar-pro": "^3.4.0",
 		"vite": "^8.0.16"

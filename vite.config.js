@@ -35,6 +35,7 @@ export default defineConfig({
 				'otp-input': entry('otp-input'),
 				selection: entry('selection'),
 				sortable: entry('sortable'),
+				tree: entry('tree'),
 				datepicker: entry('datepicker'),
 				chart: entry('chart'),
 				spinner: entry('spinner'),

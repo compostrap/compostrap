@@ -18,6 +18,11 @@
 			width: var.$sm-compact-width;
 		}
 
+		// the list in the part that scrolls fills it next to the room of the scrollbar (sidebar-menu/_scrollbar)
+		.scrollbar > .list {
+			width: auto;
+		}
+
 		// a sidebar hidden by its toggle (the older layout) moves out by its compact width
 		.sidebar-toggle-visible {
 			margin-left: -(var.$sm-compact-width);

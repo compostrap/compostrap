@@ -1,3 +1,4 @@
+import { chromium } from '@playwright/test';
 import { test, expect, open } from './fixtures.js';
 
 const html = (page) => page.locator('html');
@@ -193,5 +194,30 @@ test.describe('compact sidebar', () => {
 		await page.setViewportSize({ width: 1280, height: 800 });
 		expect(await navigation.evaluate((element) => element.inert)).toBe(false);
 		expect(errors).toEqual([]);
+	});
+
+	test('scrollbars are native, thin and themed: 8px on the page and in a box, the menu scrolls by one of the same size', async ({ baseURL }) => {
+		// the headless browser of the tests hides scrollbars, this one draws them as on a desktop
+		const browser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
+		const page = await browser.newPage({ viewport: { width: 1280, height: 640 } });
+		await page.goto(new URL('tree.html', baseURL).href);
+		const sizes = await page.evaluate(() => {
+			const box = document.getElementById('demo-move-order');
+			const menu = document.querySelector('.sidebar .scrollbar');
+			return {
+				page: window.innerWidth - document.documentElement.clientWidth,
+				box: box.offsetWidth - box.clientWidth,
+				menu: menu.offsetWidth - menu.clientWidth,
+				menuScrolls: menu.scrollHeight > menu.clientHeight && getComputedStyle(menu).overflowY === 'auto',
+				perfectScrollbar: document.querySelector('.ps') !== null,
+			};
+		});
+		expect(sizes).toEqual({ page: 8, box: 8, menu: 8, menuScrolls: true, perfectScrollbar: false });
+
+		// the wheel over the menu scrolls the menu, not the page
+		await page.mouse.move(100, 400);
+		await page.mouse.wheel(0, 300);
+		await expect.poll(() => page.evaluate(() => document.querySelector('.sidebar .scrollbar').scrollTop)).toBeGreaterThan(0);
+		await browser.close();
 	});
 });

@@ -13,6 +13,7 @@ const entries = [
 	'datagrid',
 	'selection',
 	'sortable',
+	'tree',
 	'number-input',
 	'otp-input',
 	'datepicker',

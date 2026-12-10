@@ -125,6 +125,7 @@ $form-switch-padding-start-sm: 2.25rem !default;
 	flex-shrink: 0;
 	color: var(--form-adorn-icon-color);
 	pointer-events: none;
+	-webkit-user-select: none;
 	user-select: none;
 }
 

@@ -437,6 +437,7 @@ button[data-vc-week-day] {
 		line-height: 1.5rem;
 		color: var(--bs-emphasis-color);
 		text-align: center;
+		-webkit-user-select: text;
 		user-select: text;
 		background-color: transparent;
 		border: 0;

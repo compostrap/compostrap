@@ -210,10 +210,12 @@ export class Sidebar {
 		return (link.querySelector('.float-start') || link).textContent.trim();
 	}
 
-	// a box next to the compact sidebar at the end of the page: the scrolling menu would cut off a box inside it
+	// a box next to the compact sidebar at the end of the page: the scrolling menu would cut off a box inside it; at the
+	// edge of the menu, not of the link (the room of the scrollbar makes the right inset of a link smaller)
 	static _place(box, link, top) {
 		const rect = link.getBoundingClientRect();
-		box.style.left = `${rect.right + 8}px`;
+		const menu = link.closest('.scrollbar') ?? link;
+		box.style.left = `${menu.getBoundingClientRect().right + (menu === link ? 8 : 0)}px`;
 		box.style.top = `${top ?? rect.top + rect.height / 2}px`;
 	}
 

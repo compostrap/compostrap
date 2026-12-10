@@ -87,6 +87,7 @@
 	font-variant-numeric: tabular-nums;
 	line-height: 1;
 	color: var(--otp-slot-fg);
+	-webkit-user-select: none;
 	user-select: none;
 	background-color: var(--otp-slot-bg);
 	border: var(--otp-slot-border-width) solid var(--otp-slot-border-color);
@@ -164,6 +165,7 @@
 	padding-inline: var(--otp-gap);
 	font-size: var(--otp-font-size);
 	color: var(--bs-secondary-color);
+	-webkit-user-select: none;
 	user-select: none;
 }
 

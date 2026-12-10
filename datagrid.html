@@ -34,7 +34,6 @@
 	<link rel="icon" href="favicon.svg" type="image/svg+xml">
 	<link rel="stylesheet" href="src/scss/theme.scss">
 	<link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css">
-	<link rel="stylesheet" href="node_modules/perfect-scrollbar/css/perfect-scrollbar.css">
 	<link rel="stylesheet" href="src/scss/compostrap.scss">
 	<style>
 		/* the button of the layout panel of the demo */
@@ -200,6 +199,14 @@
 									<a href="sortable.html" class="list-link">
 										<div class="clearfix">
 											<div class="float-start"><span class="list-icon"><i class="bi bi-arrow-down-up"></i></span>Sortable</div>
+											<div class="float-end"></div>
+										</div>
+									</a>
+								</li>
+								<li>
+									<a href="tree.html" class="list-link">
+										<div class="clearfix">
+											<div class="float-start"><span class="list-icon"><i class="bi bi-diagram-3"></i></span>Tree</div>
 											<div class="float-end"></div>
 										</div>
 									</a>
@@ -1005,10 +1012,9 @@
 <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js" defer></script>
 <script src="node_modules/nanobar/nanobar.min.js" defer></script>
 <script type="module">
-	import { Sidebar, SidebarMenuApp, ThemeSwitcher, DropzoneInput, Lightbox, NumberInput, OtpInput, RowSelection, SortableList, PasswordToggle, Strength, Dialogs, CssTooltip } from "./src/js/index.js";
+	import { Sidebar, SidebarMenuApp, ThemeSwitcher, DropzoneInput, Lightbox, NumberInput, OtpInput, RowSelection, SortableList, Tree, PasswordToggle, Strength, Dialogs, CssTooltip } from "./src/js/index.js";
 	import { Datepicker } from "./src/js/datepicker.js";
 	import { Charts } from "./src/js/chart.js";
-	import PerfectScrollbar from "perfect-scrollbar";
 
 	document.addEventListener('DOMContentLoaded', () => {
 		Sidebar.init();
@@ -1018,6 +1024,7 @@
 		OtpInput.init();
 		RowSelection.init();
 		SortableList.init();
+		Tree.init();
 		PasswordToggle.init();
 		Strength.init();
 		Dialogs.init();
@@ -1069,7 +1076,6 @@
 		new ThemeSwitcher({ lightIcon: 'bi bi-sun', darkIcon: 'bi bi-moon' }).initialize();
 		CssTooltip.init();
 		new Nanobar().go(100);
-		new PerfectScrollbar('.scrollbar', { wheelSpeed: 0.3 });
 
 		// a button with data-demo-toast shows the message of a state it names (drago shows its flash messages so)
 		document.addEventListener('click', (event) => {

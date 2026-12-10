@@ -1,13 +1,28 @@
 //
-// scrollbar component for list
+// the part of the sidebar that scrolls: the native scrollbar of the browser, as wide as every scrollbar of the page
+// ($sm-scrollbar, 8px) and seen while the pointer is over the menu or the focus in it (the look of the theme, theme/_scrollbar);
+// the scrollbar has its room always (scrollbar-gutter), the list fills the rest: the links do not move when the menu
+// starts to scroll and the scrollbar never covers them (pills.scss leaves less room on their right for it)
 //
 
 @use '../variables' as var;
 
 .scrollbar {
-	width: var.$sm-width;
-	overflow: hidden;
+	--cs-scrollbar-size: #{var.$sm-scrollbar};
+	--cs-scrollbar-thumb: var(--sm-scrollbar-bg);
 	position: relative;
+	width: var.$sm-width;
+	overflow: hidden auto;
+	overscroll-behavior: contain;
+	scrollbar-gutter: stable;
+
+	> .list {
+		width: auto;
+	}
+
+	&:not(:hover, :focus-within) {
+		--cs-scrollbar-thumb: transparent;
+	}
 
 	&-not-navbar {
 		height: calc(100vh);
@@ -16,19 +31,6 @@
 	&-use-navbar {
 		height: calc(100vh - #{var.$sm-top});
 	}
-}
-
-// customize
-.ps__rail-y {
-	margin-top: .125rem;
-	margin-bottom: .125rem;
-}
-
-.ps__rail-y.ps--clicking .ps__thumb-y,
-.ps__rail-y:focus .ps__thumb-y,
-.ps__rail-y:hover .ps__thumb-y,
-.ps__thumb-y {
-	width: var.$sm-scrollbar;
 }
 
 // with a brand on top the fixed part of the sidebar is a column over the height of the window: the brand, and the menu

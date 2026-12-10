@@ -1,0 +1,69 @@
+//
+// theme: the scrollbars of the page and of every box that scrolls, thin and light, in both themes by the body color
+//
+// Chrome, Edge and Safari draw them by ::-webkit-scrollbar: an exact width without the arrows (the standard
+// scrollbar-width: thin is 10px with arrows in Chrome on Windows, the default 15px). They ignore it on an element with
+// scrollbar-color or scrollbar-width, so the standard properties are only for the browsers without it (Firefox: thin).
+// A part sets its own look by the variables, e.g. the sidebar menu.
+//
+
+:root {
+	--cs-scrollbar-size: .5rem;
+	// the room around the thumb inside the scrollbar
+	--cs-scrollbar-gap: 1px;
+	--cs-scrollbar-thumb: rgba(var(--bs-body-color-rgb), .25);
+	--cs-scrollbar-thumb-hover: rgba(var(--bs-body-color-rgb), .45);
+	--cs-scrollbar-track: transparent;
+}
+
+// more contrast asked by the system: a clearly seen thumb
+@media (prefers-contrast: more) {
+	:root {
+		--cs-scrollbar-thumb: rgba(var(--bs-body-color-rgb), .7);
+		--cs-scrollbar-thumb-hover: var(--bs-body-color);
+	}
+}
+
+// forced colors take backgrounds away: the thumb in the color of the text of the system
+@media (forced-colors: active) {
+	:root {
+		--cs-scrollbar-thumb: CanvasText;
+		--cs-scrollbar-thumb-hover: Highlight;
+	}
+}
+
+@supports selector(::-webkit-scrollbar) {
+	::-webkit-scrollbar {
+		width: var(--cs-scrollbar-size);
+		height: var(--cs-scrollbar-size);
+	}
+
+	::-webkit-scrollbar-track,
+	::-webkit-scrollbar-corner {
+		background-color: var(--cs-scrollbar-track);
+	}
+
+	// a pill with some room around it
+	::-webkit-scrollbar-thumb {
+		background-color: var(--cs-scrollbar-thumb);
+		background-clip: padding-box;
+		border: var(--cs-scrollbar-gap) solid transparent;
+		border-radius: var(--cs-scrollbar-size);
+	}
+
+	::-webkit-scrollbar-thumb:hover,
+	::-webkit-scrollbar-thumb:active {
+		background-color: var(--cs-scrollbar-thumb-hover);
+	}
+}
+
+@supports not selector(::-webkit-scrollbar) {
+	// scrollbar-color is inherited, scrollbar-width is not
+	:root {
+		scrollbar-color: var(--cs-scrollbar-thumb) var(--cs-scrollbar-track);
+	}
+
+	* {
+		scrollbar-width: thin;
+	}
+}

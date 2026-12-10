@@ -1,0 +1,282 @@
+//
+// tree: a tree that opens and closes, e.g. the categories of documents, folders, a navigation of many levels
+//
+// <ul class="tree" role="tree" aria-label="Categories">
+//   <li class="tree-item" role="treeitem" aria-expanded="true" data-id="1">
+//     <div class="tree-row">
+//       <span class="tree-toggle" aria-hidden="true"></span>
+//       <i class="bi bi-folder tree-icon" aria-hidden="true"></i>
+//       <span class="tree-label">Quality</span>
+//     </div>
+//     <ul class="tree-group" role="group">
+//       <li class="tree-item" role="treeitem" data-id="2">
+//         <div class="tree-row"><span class="tree-label">Audits</span></div>
+//       </li>
+//     </ul>
+//   </li>
+// </ul>
+//
+// An item with children has aria-expanded (true open, false closed) and a chevron (tree-toggle); a leaf has neither,
+// its row keeps the room of the chevron. The levels are drawn by a guide line under the chevron of the parent. The
+// colors are those of the sidebar menu: the text at 85 % of the body color, the icons muted, a hovered row in the pill
+// of a hovered link, a selected one (aria-selected) in the pill of the current page. The script Tree opens and closes
+// the items (a click, the keyboard of a tree), remembers them and gives the tree one place in the order of Tab.
+// With sortable on the same markup (tree sortable, tree-item sortable-item, tree-group sortable sortable-nested) the
+// items move by their handle; a closed item opens while an item is dropped into it.
+//
+
+@use '../variables' as var;
+
+.tree,
+// the copy of a dragged item under the pointer (sortable) is outside the tree
+.tree-item.sortable-ghost {
+	--tree-indent: 1.5rem;
+	--tree-toggle-size: 1.5rem;
+	--tree-arrow-size: .625rem;
+	--tree-row-height: 2rem;
+	--tree-gap: .375rem;
+	--tree-color: rgba(var(--bs-body-color-rgb), .85);
+	--tree-hover-color: var(--bs-emphasis-color);
+	--tree-icon-color: rgba(var(--bs-body-color-rgb), .6);
+	--tree-line: var(--bs-border-color-translucent);
+	--tree-radius: var(--bs-border-radius);
+	// the pills of the sidebar menu: the selected row in the color of the page, a hovered one drawn towards the surface
+	--tree-selected-bg: var(--ds-body-bg, var(--bs-tertiary-bg));
+	--tree-hover-bg: color-mix(in srgb, var(--tree-selected-bg) 85%, var(--bs-body-bg));
+
+	padding: 0;
+	margin: 0;
+	color: var(--tree-color);
+	list-style: none;
+}
+
+[data-bs-theme='dark'] .tree,
+.tree[data-bs-theme='dark'],
+[data-bs-theme='dark'] .tree-item.sortable-ghost {
+	--tree-hover-bg: color-mix(in srgb, var(--tree-selected-bg) 70%, var(--bs-body-bg));
+}
+
+.tree-item {
+	display: block;
+	padding: 0;
+	margin: 0;
+
+	&:focus {
+		outline: 0;
+	}
+
+	&:focus-visible > .tree-row {
+		box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+	}
+}
+
+// the level below: indented by one step, with the guide line under the middle of the chevron of its parent
+.tree-group {
+	padding: 0 0 0 calc(var(--tree-indent) - var(--tree-toggle-size) / 2);
+	margin: 0 0 0 calc(var(--tree-toggle-size) / 2);
+	list-style: none;
+	border-left: 1px solid var(--tree-line);
+}
+
+// a closed item hides its children (also before the script, when the server printed no hidden), a group without items
+// is not drawn (a leaf may hold an empty one, e.g. as a place to drop into in a sortable tree)
+.tree-item[aria-expanded='false'] > .tree-group:not([hidden]),
+.tree-group:not(:has(> .tree-item)) {
+	display: none;
+}
+
+// the group of a closed item has hidden="until-found": the find of the browser (Ctrl+F) reaches its text and shows it.
+// Bootstrap hides every [hidden] by display: none !important, which hides it from the find too, so the group stays a
+// box hidden by content-visibility, without room of its own (no indent, no guide line); a browser without until-found
+// (Safari) hides it the same way. Not while an item is dragged or grabbed into it (sortable).
+.tree-group[hidden] {
+	display: block !important;
+}
+
+.tree-group[hidden]:not(:has(> .sortable-placeholder, > .sortable-grabbed)) {
+	content-visibility: hidden;
+	padding: 0;
+	margin: 0;
+	border: 0;
+}
+
+.tree-row {
+	position: relative;
+	display: flex;
+	gap: var(--tree-gap);
+	align-items: center;
+	min-height: var(--tree-row-height);
+	padding: .125rem .5rem .125rem 0;
+	margin-block: 1px;
+	border-radius: var(--tree-radius);
+
+	&:hover {
+		color: var(--tree-hover-color);
+		background-color: var(--tree-hover-bg);
+
+		.tree-toggle,
+		.tree-icon {
+			color: var(--tree-hover-color);
+		}
+	}
+}
+
+// an item with children opens by a click on its row too (not on a link, a button or a field in it)
+.tree-item[aria-expanded] > .tree-row {
+	cursor: pointer;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.tree-item[aria-selected='true'] > .tree-row {
+	color: var(--tree-hover-color);
+	background-color: var(--tree-selected-bg);
+}
+
+// the chevron, right when closed and down when open; a leaf keeps its room
+.tree-toggle {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: var(--tree-toggle-size);
+	height: var(--tree-toggle-size);
+	color: var(--tree-icon-color);
+	cursor: pointer;
+	border-radius: var(--bs-border-radius-sm);
+
+	&::before {
+		width: 1em; // its room also before the icon font is loaded
+		font-family: var.$icon-font, sans-serif;
+		font-size: var(--tree-arrow-size);
+		font-weight: var.$icon-font-weight;
+		text-align: center;
+		content: var.$icon-chevron-right;
+		-webkit-text-stroke: var.$sm-arrow-stroke currentColor;
+		// as quick as the arrows of the sidebar menu (.link-arrow)
+		transition: transform .07s;
+	}
+
+	[aria-expanded='true'] > .tree-row > &::before {
+		transform: rotate(90deg);
+	}
+}
+
+// (a leaf that has the chevron in its markup, e.g. one that may get children in a sortable tree, hides it in its place,
+// so a handle before it stays under the others)
+.tree-item:not([aria-expanded]) > .tree-row {
+	&:not(:has(> .tree-toggle)) {
+		padding-left: var(--tree-toggle-size);
+	}
+
+	> .tree-toggle {
+		visibility: hidden;
+	}
+}
+
+.tree-icon {
+	flex: none;
+	color: var(--tree-icon-color);
+}
+
+.tree-label {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+// a link as the label: the whole row is the link, the chevron, the handle and the actions stay above it
+.tree-link {
+	color: inherit;
+	text-decoration: none;
+
+	&::after {
+		position: absolute;
+		inset: 0;
+		content: '';
+		border-radius: inherit;
+	}
+
+	&:focus-visible {
+		outline: 0;
+
+		&::after {
+			box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+		}
+	}
+}
+
+// the actions come after the link, so they are above it without a z-index; with one every row was a layer of its own
+// and the actions of the rows below covered an open dropdown
+.tree-actions {
+	position: relative;
+	display: flex;
+	flex: none;
+	gap: .25rem;
+	align-items: center;
+	margin-left: auto;
+}
+
+// ---- with sortable: the items keep the look of the tree, not of a list of sortable (also the copy under the
+// pointer, which is outside the tree) ----
+
+.tree.sortable .sortable-item,
+.tree-item.sortable-ghost {
+	display: block;
+}
+
+.tree.sortable,
+.tree-item.sortable-ghost {
+	.tree-group.sortable-nested {
+		width: auto;
+		margin-top: 0;
+		margin-left: calc(var(--tree-toggle-size) / 2);
+	}
+
+	.tree-row > .sortable-handle {
+		position: relative;
+		z-index: 1;
+		align-self: center;
+		margin-block: 0;
+	}
+}
+
+// while an item is dragged or grabbed into a closed one, the closed one shows it (the script opens it on the drop)
+.tree-item[aria-expanded='false'] > .tree-group:has(> .sortable-placeholder, > .sortable-grabbed) {
+	display: block;
+}
+
+// forced colors (the high contrast of Windows) take backgrounds and shadows away: the focus gets a line, the selected
+// item the colors of a selection of the system (the badges of its row keep the forced colors of the rest)
+@media (forced-colors: active) {
+	.tree-item:focus-visible > .tree-row,
+	.tree-link:focus-visible::after {
+		outline: 2px solid Highlight;
+		outline-offset: 1px;
+	}
+
+	.tree-item[aria-selected='true'] > .tree-row {
+		forced-color-adjust: none;
+		color: SelectedItemText;
+		background-color: SelectedItem;
+
+		.tree-icon,
+		.tree-toggle {
+			color: inherit;
+		}
+
+		.badge {
+			forced-color-adjust: auto;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tree-toggle::before {
+		transition: none;
+	}
+}

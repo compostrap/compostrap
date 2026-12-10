@@ -1,0 +1,722 @@
+			<div class="row g-3 mb-3">
+				<!-- a tree of categories: icons, counts and the actions of a row; the chevron or a click on the row opens a
+					category, the keyboard of a tree moves between them, data-tree-storage remembers what is open -->
+				<div class="col-xl-8">
+					<div class="content-box h-100">
+						<header class="mb-4 pb-2 border-bottom d-flex flex-wrap justify-content-between align-items-end gap-3">
+							<div>
+								<h1 class="h5 mb-1">Tree</h1>
+								<p class="mb-0 text-body-secondary">Click a row or its chevron, or focus the tree and use the arrows.</p>
+							</div>
+							<div class="d-flex gap-2">
+								<button type="button" class="btn btn-secondary btn-sm" data-tree-expand="#demo-categories"><i class="bi bi-arrows-expand me-1" aria-hidden="true"></i>Expand all</button>
+								<button type="button" class="btn btn-secondary btn-sm" data-tree-collapse="#demo-categories"><i class="bi bi-arrows-collapse me-1" aria-hidden="true"></i>Collapse all</button>
+							</div>
+						</header>
+						<ul class="tree" id="demo-categories" role="tree" aria-label="Categories" data-tree-storage="demo-categories">
+							<li class="tree-item" role="treeitem" aria-expanded="true" data-id="quality">
+								<div class="tree-row">
+									<span class="tree-toggle" aria-hidden="true"></span>
+									<i class="bi bi-folder tree-icon" aria-hidden="true"></i>
+									<span class="tree-label">Quality</span>
+									<span class="badge badge-subtle">3</span>
+									<div class="tree-actions dropdown">
+										<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Quality"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+										<ul class="dropdown-menu dropdown-menu-end">
+											<li><a class="dropdown-item" href="#"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add a subcategory</a></li>
+											<li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
+											<li><hr class="dropdown-divider"></li>
+											<li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#demo-confirm"><i class="bi bi-trash me-2" aria-hidden="true"></i>Delete</a></li>
+										</ul>
+									</div>
+								</div>
+								<ul class="tree-group" role="group">
+									<li class="tree-item" role="treeitem" aria-expanded="true" data-id="quality.iso">
+										<div class="tree-row">
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<i class="bi bi-folder tree-icon" aria-hidden="true"></i>
+											<span class="tree-label">ISO 9001</span>
+											<div class="tree-actions dropdown">
+												<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of ISO 9001"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+												<ul class="dropdown-menu dropdown-menu-end">
+													<li><a class="dropdown-item" href="#"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add a subcategory</a></li>
+													<li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
+													<li><hr class="dropdown-divider"></li>
+													<li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#demo-confirm"><i class="bi bi-trash me-2" aria-hidden="true"></i>Delete</a></li>
+												</ul>
+											</div>
+										</div>
+										<ul class="tree-group" role="group">
+											<li class="tree-item" role="treeitem" data-id="quality.iso.procedures">
+												<div class="tree-row">
+													<span class="tree-toggle" aria-hidden="true"></span>
+													<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+													<span class="tree-label">Procedures</span>
+													<span class="badge badge-subtle">8</span>
+													<div class="tree-actions dropdown">
+														<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Procedures"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+														<ul class="dropdown-menu dropdown-menu-end">
+															<li><a class="dropdown-item" href="#"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add a subcategory</a></li>
+															<li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
+															<li><hr class="dropdown-divider"></li>
+															<li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#demo-confirm"><i class="bi bi-trash me-2" aria-hidden="true"></i>Delete</a></li>
+														</ul>
+													</div>
+												</div>
+											</li>
+											<li class="tree-item" role="treeitem" data-id="quality.iso.forms">
+												<div class="tree-row">
+													<span class="tree-toggle" aria-hidden="true"></span>
+													<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+													<span class="tree-label">Forms</span>
+													<span class="badge badge-subtle">5</span>
+													<div class="tree-actions dropdown">
+														<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Forms"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+														<ul class="dropdown-menu dropdown-menu-end">
+															<li><a class="dropdown-item" href="#"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add a subcategory</a></li>
+															<li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
+															<li><hr class="dropdown-divider"></li>
+															<li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#demo-confirm"><i class="bi bi-trash me-2" aria-hidden="true"></i>Delete</a></li>
+														</ul>
+													</div>
+												</div>
+											</li>
+										</ul>
+									</li>
+									<li class="tree-item" role="treeitem" data-id="quality.audits">
+										<div class="tree-row">
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+											<span class="tree-label">Audits</span>
+											<span class="badge badge-subtle">3</span>
+											<div class="tree-actions dropdown">
+												<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Audits"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+												<ul class="dropdown-menu dropdown-menu-end">
+													<li><a class="dropdown-item" href="#"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add a subcategory</a></li>
+													<li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
+													<li><hr class="dropdown-divider"></li>
+													<li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#demo-confirm"><i class="bi bi-trash me-2" aria-hidden="true"></i>Delete</a></li>
+												</ul>
+											</div>
+										</div>
+									</li>
+								</ul>
+							</li>
+							<li class="tree-item" role="treeitem" aria-expanded="true" data-id="logistics">
+								<div class="tree-row">
+									<span class="tree-toggle" aria-hidden="true"></span>
+									<i class="bi bi-folder tree-icon" aria-hidden="true"></i>
+									<span class="tree-label">Logistics</span>
+									<div class="tree-actions dropdown">
+										<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Logistics"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+										<ul class="dropdown-menu dropdown-menu-end">
+											<li><a class="dropdown-item" href="#"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add a subcategory</a></li>
+											<li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
+											<li><hr class="dropdown-divider"></li>
+											<li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#demo-confirm"><i class="bi bi-trash me-2" aria-hidden="true"></i>Delete</a></li>
+										</ul>
+									</div>
+								</div>
+								<ul class="tree-group" role="group">
+									<li class="tree-item" role="treeitem" data-id="logistics.shipping">
+										<div class="tree-row">
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+											<span class="tree-label">Shipping</span>
+											<span class="badge badge-subtle">4</span>
+											<div class="tree-actions dropdown">
+												<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Shipping"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+												<ul class="dropdown-menu dropdown-menu-end">
+													<li><a class="dropdown-item" href="#"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add a subcategory</a></li>
+													<li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
+													<li><hr class="dropdown-divider"></li>
+													<li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#demo-confirm"><i class="bi bi-trash me-2" aria-hidden="true"></i>Delete</a></li>
+												</ul>
+											</div>
+										</div>
+									</li>
+									<li class="tree-item" role="treeitem" aria-expanded="true" data-id="logistics.warehouse">
+										<div class="tree-row">
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<i class="bi bi-folder tree-icon" aria-hidden="true"></i>
+											<span class="tree-label">Warehouse</span>
+											<span class="badge badge-subtle">1</span>
+											<div class="tree-actions dropdown">
+												<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Warehouse"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+												<ul class="dropdown-menu dropdown-menu-end">
+													<li><a class="dropdown-item" href="#"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add a subcategory</a></li>
+													<li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
+													<li><hr class="dropdown-divider"></li>
+													<li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#demo-confirm"><i class="bi bi-trash me-2" aria-hidden="true"></i>Delete</a></li>
+												</ul>
+											</div>
+										</div>
+										<ul class="tree-group" role="group">
+											<li class="tree-item" role="treeitem" data-id="logistics.warehouse.inventory">
+												<div class="tree-row">
+													<span class="tree-toggle" aria-hidden="true"></span>
+													<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+													<span class="tree-label">Inventory</span>
+													<span class="badge badge-subtle">2</span>
+													<div class="tree-actions dropdown">
+														<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Inventory"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+														<ul class="dropdown-menu dropdown-menu-end">
+															<li><a class="dropdown-item" href="#"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add a subcategory</a></li>
+															<li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
+															<li><hr class="dropdown-divider"></li>
+															<li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#demo-confirm"><i class="bi bi-trash me-2" aria-hidden="true"></i>Delete</a></li>
+														</ul>
+													</div>
+												</div>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li class="tree-item" role="treeitem" aria-expanded="false" data-id="production">
+								<div class="tree-row">
+									<span class="tree-toggle" aria-hidden="true"></span>
+									<i class="bi bi-folder tree-icon" aria-hidden="true"></i>
+									<span class="tree-label">Production</span>
+									<div class="tree-actions dropdown">
+										<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Production"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+										<ul class="dropdown-menu dropdown-menu-end">
+											<li><a class="dropdown-item" href="#"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add a subcategory</a></li>
+											<li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
+											<li><hr class="dropdown-divider"></li>
+											<li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#demo-confirm"><i class="bi bi-trash me-2" aria-hidden="true"></i>Delete</a></li>
+										</ul>
+									</div>
+								</div>
+								<ul class="tree-group" hidden="until-found" role="group">
+									<li class="tree-item" role="treeitem" data-id="production.assembly">
+										<div class="tree-row">
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+											<span class="tree-label">Assembly</span>
+											<span class="badge badge-subtle">6</span>
+											<div class="tree-actions dropdown">
+												<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Assembly"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+												<ul class="dropdown-menu dropdown-menu-end">
+													<li><a class="dropdown-item" href="#"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add a subcategory</a></li>
+													<li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
+													<li><hr class="dropdown-divider"></li>
+													<li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#demo-confirm"><i class="bi bi-trash me-2" aria-hidden="true"></i>Delete</a></li>
+												</ul>
+											</div>
+										</div>
+									</li>
+									<li class="tree-item" role="treeitem" data-id="production.painting">
+										<div class="tree-row">
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+											<span class="tree-label">Painting</span>
+											<span class="badge badge-subtle">1</span>
+											<div class="tree-actions dropdown">
+												<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Painting"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+												<ul class="dropdown-menu dropdown-menu-end">
+													<li><a class="dropdown-item" href="#"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add a subcategory</a></li>
+													<li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
+													<li><hr class="dropdown-divider"></li>
+													<li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#demo-confirm"><i class="bi bi-trash me-2" aria-hidden="true"></i>Delete</a></li>
+												</ul>
+											</div>
+										</div>
+									</li>
+									<li class="tree-item" role="treeitem" data-id="production.maintenance">
+										<div class="tree-row">
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+											<span class="tree-label">Maintenance</span>
+											<span class="badge badge-subtle">9</span>
+											<div class="tree-actions dropdown">
+												<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Maintenance"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+												<ul class="dropdown-menu dropdown-menu-end">
+													<li><a class="dropdown-item" href="#"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add a subcategory</a></li>
+													<li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
+													<li><hr class="dropdown-divider"></li>
+													<li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#demo-confirm"><i class="bi bi-trash me-2" aria-hidden="true"></i>Delete</a></li>
+												</ul>
+											</div>
+										</div>
+									</li>
+								</ul>
+							</li>
+							<li class="tree-item" role="treeitem" data-id="hr">
+								<div class="tree-row">
+									<span class="tree-toggle" aria-hidden="true"></span>
+									<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+									<span class="tree-label">HR</span>
+									<span class="badge badge-subtle">2</span>
+									<div class="tree-actions dropdown">
+										<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of HR"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+										<ul class="dropdown-menu dropdown-menu-end">
+											<li><a class="dropdown-item" href="#"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add a subcategory</a></li>
+											<li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
+											<li><hr class="dropdown-divider"></li>
+											<li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#demo-confirm"><i class="bi bi-trash me-2" aria-hidden="true"></i>Delete</a></li>
+										</ul>
+									</div>
+								</div>
+							</li>
+							<li class="tree-item" role="treeitem" data-id="safety">
+								<div class="tree-row">
+									<span class="tree-toggle" aria-hidden="true"></span>
+									<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+									<span class="tree-label">Safety</span>
+									<span class="badge badge-subtle theme-warning">Empty</span>
+									<div class="tree-actions dropdown">
+										<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Safety"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+										<ul class="dropdown-menu dropdown-menu-end">
+											<li><a class="dropdown-item" href="#"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add a subcategory</a></li>
+											<li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
+											<li><hr class="dropdown-divider"></li>
+											<li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#demo-confirm"><i class="bi bi-trash me-2" aria-hidden="true"></i>Delete</a></li>
+										</ul>
+									</div>
+								</div>
+							</li>
+						</ul>
+						<!-- the remembered state before the tree is drawn, so it does not jump when the script comes -->
+						<script>try { const tree = document.currentScript.previousElementSibling, state = JSON.parse(sessionStorage.getItem('tree:' + tree.dataset.treeStorage) || '{}'); tree.querySelectorAll('.tree-item[aria-expanded][data-id]').forEach((item) => { if (!(item.dataset.id in state)) return; const group = item.querySelector(':scope > .tree-group'); item.setAttribute('aria-expanded', state[item.dataset.id]); if (group) state[item.dataset.id] ? group.removeAttribute('hidden') : group.setAttribute('hidden', 'until-found'); }); } catch (e) { }</script>
+					</div>
+				</div>
+
+				<!-- a navigation: the name of a row is a link over the whole row, the chevron opens it; the current page is
+					the selected item -->
+				<div class="col-xl-4">
+					<div class="content-box h-100">
+						<header class="mb-4 pb-2 border-bottom">
+							<h2 class="h5 mb-1">Navigation</h2>
+							<p class="mb-0 text-body-secondary">Rows that are links, the current one selected.</p>
+						</header>
+						<ul class="tree" id="demo-nav" role="tree" aria-label="Documents">
+							<li class="tree-item" role="treeitem" aria-expanded="true" data-id="quality">
+								<div class="tree-row">
+									<span class="tree-toggle" aria-hidden="true"></span>
+									<i class="bi bi-folder tree-icon" aria-hidden="true"></i>
+									<a class="tree-label tree-link" href="#quality">Quality</a>
+									<span class="small text-body-secondary">3</span>
+								</div>
+								<ul class="tree-group" role="group">
+									<li class="tree-item" role="treeitem" aria-expanded="true" data-id="quality.iso">
+										<div class="tree-row">
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<i class="bi bi-folder tree-icon" aria-hidden="true"></i>
+											<a class="tree-label tree-link" href="#quality.iso">ISO 9001</a>
+										</div>
+										<ul class="tree-group" role="group">
+											<li class="tree-item" role="treeitem" data-id="quality.iso.procedures">
+												<div class="tree-row">
+													<span class="tree-toggle" aria-hidden="true"></span>
+													<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+													<a class="tree-label tree-link" href="#quality.iso.procedures">Procedures</a>
+													<span class="small text-body-secondary">8</span>
+												</div>
+											</li>
+											<li class="tree-item" role="treeitem" data-id="quality.iso.forms">
+												<div class="tree-row">
+													<span class="tree-toggle" aria-hidden="true"></span>
+													<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+													<a class="tree-label tree-link" href="#quality.iso.forms">Forms</a>
+													<span class="small text-body-secondary">5</span>
+												</div>
+											</li>
+										</ul>
+									</li>
+									<li class="tree-item" role="treeitem" data-id="quality.audits">
+										<div class="tree-row">
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+											<a class="tree-label tree-link" href="#quality.audits">Audits</a>
+											<span class="small text-body-secondary">3</span>
+										</div>
+									</li>
+								</ul>
+							</li>
+							<li class="tree-item" role="treeitem" aria-expanded="true" data-id="logistics">
+								<div class="tree-row">
+									<span class="tree-toggle" aria-hidden="true"></span>
+									<i class="bi bi-folder tree-icon" aria-hidden="true"></i>
+									<a class="tree-label tree-link" href="#logistics">Logistics</a>
+								</div>
+								<ul class="tree-group" role="group">
+									<li class="tree-item" role="treeitem" data-id="logistics.shipping">
+										<div class="tree-row">
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+											<a class="tree-label tree-link" href="#logistics.shipping">Shipping</a>
+											<span class="small text-body-secondary">4</span>
+										</div>
+									</li>
+									<li class="tree-item" role="treeitem" aria-expanded="true" aria-selected="true" data-id="logistics.warehouse">
+										<div class="tree-row">
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<i class="bi bi-folder tree-icon" aria-hidden="true"></i>
+											<a class="tree-label tree-link" href="#logistics.warehouse" aria-current="page">Warehouse</a>
+											<span class="small text-body-secondary">1</span>
+										</div>
+										<ul class="tree-group" role="group">
+											<li class="tree-item" role="treeitem" data-id="logistics.warehouse.inventory">
+												<div class="tree-row">
+													<span class="tree-toggle" aria-hidden="true"></span>
+													<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+													<a class="tree-label tree-link" href="#logistics.warehouse.inventory">Inventory</a>
+													<span class="small text-body-secondary">2</span>
+												</div>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li class="tree-item" role="treeitem" aria-expanded="false" data-id="production">
+								<div class="tree-row">
+									<span class="tree-toggle" aria-hidden="true"></span>
+									<i class="bi bi-folder tree-icon" aria-hidden="true"></i>
+									<a class="tree-label tree-link" href="#production">Production</a>
+								</div>
+								<ul class="tree-group" hidden="until-found" role="group">
+									<li class="tree-item" role="treeitem" data-id="production.assembly">
+										<div class="tree-row">
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+											<a class="tree-label tree-link" href="#production.assembly">Assembly</a>
+											<span class="small text-body-secondary">6</span>
+										</div>
+									</li>
+									<li class="tree-item" role="treeitem" data-id="production.painting">
+										<div class="tree-row">
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+											<a class="tree-label tree-link" href="#production.painting">Painting</a>
+											<span class="small text-body-secondary">1</span>
+										</div>
+									</li>
+									<li class="tree-item" role="treeitem" data-id="production.maintenance">
+										<div class="tree-row">
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+											<a class="tree-label tree-link" href="#production.maintenance">Maintenance</a>
+											<span class="small text-body-secondary">9</span>
+										</div>
+									</li>
+								</ul>
+							</li>
+							<li class="tree-item" role="treeitem" data-id="hr">
+								<div class="tree-row">
+									<span class="tree-toggle" aria-hidden="true"></span>
+									<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+									<a class="tree-label tree-link" href="#hr">HR</a>
+									<span class="small text-body-secondary">2</span>
+								</div>
+							</li>
+							<li class="tree-item" role="treeitem" data-id="safety">
+								<div class="tree-row">
+									<span class="tree-toggle" aria-hidden="true"></span>
+									<i class="bi bi-folder2 tree-icon" aria-hidden="true"></i>
+									<a class="tree-label tree-link" href="#safety">Safety</a>
+								</div>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<!-- with sortable: the same markup with handles; every item has its group (an empty one for a leaf), an item
+				dropped on the middle of a row goes into it and a closed one opens -->
+			<div class="row g-3 mb-3">
+				<div class="col-xl-7">
+					<div class="content-box h-100">
+						<header class="mb-4 pb-2 border-bottom d-flex flex-wrap justify-content-between align-items-end gap-3">
+							<div>
+								<h2 class="h5 mb-1">Tree that moves</h2>
+								<p class="mb-0 text-body-secondary">Tree and sortable together: drag a row by its dots, at most three levels, or move it a step by its menu.</p>
+							</div>
+							<button type="button" class="btn btn-primary btn-sm" id="demo-move-save" disabled>Save</button>
+						</header>
+						<ul class="tree sortable" id="demo-move" role="tree" aria-label="Categories to move" data-sortable-depth="3">
+							<li class="tree-item sortable-item" role="treeitem" aria-expanded="true" data-id="quality" data-sortable-label="Quality">
+								<div class="tree-row">
+									<button type="button" class="sortable-handle" aria-label="Move Quality"></button>
+									<span class="tree-toggle" aria-hidden="true"></span>
+									<span class="tree-label">Quality</span>
+									<div class="tree-actions dropdown">
+										<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Quality"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+										<ul class="dropdown-menu dropdown-menu-end">
+											<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+											<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+											<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+											<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+										</ul>
+									</div>
+								</div>
+								<ul class="tree-group sortable sortable-nested" role="group">
+									<li class="tree-item sortable-item" role="treeitem" aria-expanded="true" data-id="quality.iso" data-sortable-label="ISO 9001">
+										<div class="tree-row">
+											<button type="button" class="sortable-handle" aria-label="Move ISO 9001"></button>
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<span class="tree-label">ISO 9001</span>
+											<div class="tree-actions dropdown">
+												<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of ISO 9001"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+												<ul class="dropdown-menu dropdown-menu-end">
+													<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+												</ul>
+											</div>
+										</div>
+										<ul class="tree-group sortable sortable-nested" role="group">
+											<li class="tree-item sortable-item" role="treeitem" data-id="quality.iso.procedures" data-sortable-label="Procedures">
+												<div class="tree-row">
+													<button type="button" class="sortable-handle" aria-label="Move Procedures"></button>
+													<span class="tree-toggle" aria-hidden="true"></span>
+													<span class="tree-label">Procedures</span>
+													<div class="tree-actions dropdown">
+														<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Procedures"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+														<ul class="dropdown-menu dropdown-menu-end">
+															<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+															<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+															<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+															<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+														</ul>
+													</div>
+												</div>
+												<ul class="tree-group sortable sortable-nested" role="group"></ul>
+											</li>
+											<li class="tree-item sortable-item" role="treeitem" data-id="quality.iso.forms" data-sortable-label="Forms">
+												<div class="tree-row">
+													<button type="button" class="sortable-handle" aria-label="Move Forms"></button>
+													<span class="tree-toggle" aria-hidden="true"></span>
+													<span class="tree-label">Forms</span>
+													<div class="tree-actions dropdown">
+														<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Forms"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+														<ul class="dropdown-menu dropdown-menu-end">
+															<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+															<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+															<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+															<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+														</ul>
+													</div>
+												</div>
+												<ul class="tree-group sortable sortable-nested" role="group"></ul>
+											</li>
+										</ul>
+									</li>
+									<li class="tree-item sortable-item" role="treeitem" data-id="quality.audits" data-sortable-label="Audits">
+										<div class="tree-row">
+											<button type="button" class="sortable-handle" aria-label="Move Audits"></button>
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<span class="tree-label">Audits</span>
+											<div class="tree-actions dropdown">
+												<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Audits"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+												<ul class="dropdown-menu dropdown-menu-end">
+													<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+												</ul>
+											</div>
+										</div>
+										<ul class="tree-group sortable sortable-nested" role="group"></ul>
+									</li>
+								</ul>
+							</li>
+							<li class="tree-item sortable-item" role="treeitem" aria-expanded="true" data-id="logistics" data-sortable-label="Logistics">
+								<div class="tree-row">
+									<button type="button" class="sortable-handle" aria-label="Move Logistics"></button>
+									<span class="tree-toggle" aria-hidden="true"></span>
+									<span class="tree-label">Logistics</span>
+									<div class="tree-actions dropdown">
+										<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Logistics"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+										<ul class="dropdown-menu dropdown-menu-end">
+											<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+											<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+											<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+											<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+										</ul>
+									</div>
+								</div>
+								<ul class="tree-group sortable sortable-nested" role="group">
+									<li class="tree-item sortable-item" role="treeitem" data-id="logistics.shipping" data-sortable-label="Shipping">
+										<div class="tree-row">
+											<button type="button" class="sortable-handle" aria-label="Move Shipping"></button>
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<span class="tree-label">Shipping</span>
+											<div class="tree-actions dropdown">
+												<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Shipping"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+												<ul class="dropdown-menu dropdown-menu-end">
+													<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+												</ul>
+											</div>
+										</div>
+										<ul class="tree-group sortable sortable-nested" role="group"></ul>
+									</li>
+									<li class="tree-item sortable-item" role="treeitem" aria-expanded="true" data-id="logistics.warehouse" data-sortable-label="Warehouse">
+										<div class="tree-row">
+											<button type="button" class="sortable-handle" aria-label="Move Warehouse"></button>
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<span class="tree-label">Warehouse</span>
+											<div class="tree-actions dropdown">
+												<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Warehouse"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+												<ul class="dropdown-menu dropdown-menu-end">
+													<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+												</ul>
+											</div>
+										</div>
+										<ul class="tree-group sortable sortable-nested" role="group">
+											<li class="tree-item sortable-item" role="treeitem" data-id="logistics.warehouse.inventory" data-sortable-label="Inventory">
+												<div class="tree-row">
+													<button type="button" class="sortable-handle" aria-label="Move Inventory"></button>
+													<span class="tree-toggle" aria-hidden="true"></span>
+													<span class="tree-label">Inventory</span>
+													<div class="tree-actions dropdown">
+														<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Inventory"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+														<ul class="dropdown-menu dropdown-menu-end">
+															<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+															<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+															<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+															<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+														</ul>
+													</div>
+												</div>
+												<ul class="tree-group sortable sortable-nested" role="group"></ul>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li class="tree-item sortable-item" role="treeitem" aria-expanded="false" data-id="production" data-sortable-label="Production">
+								<div class="tree-row">
+									<button type="button" class="sortable-handle" aria-label="Move Production"></button>
+									<span class="tree-toggle" aria-hidden="true"></span>
+									<span class="tree-label">Production</span>
+									<div class="tree-actions dropdown">
+										<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Production"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+										<ul class="dropdown-menu dropdown-menu-end">
+											<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+											<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+											<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+											<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+										</ul>
+									</div>
+								</div>
+								<ul class="tree-group sortable sortable-nested" hidden="until-found" role="group">
+									<li class="tree-item sortable-item" role="treeitem" data-id="production.assembly" data-sortable-label="Assembly">
+										<div class="tree-row">
+											<button type="button" class="sortable-handle" aria-label="Move Assembly"></button>
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<span class="tree-label">Assembly</span>
+											<div class="tree-actions dropdown">
+												<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Assembly"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+												<ul class="dropdown-menu dropdown-menu-end">
+													<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+												</ul>
+											</div>
+										</div>
+										<ul class="tree-group sortable sortable-nested" role="group"></ul>
+									</li>
+									<li class="tree-item sortable-item" role="treeitem" data-id="production.painting" data-sortable-label="Painting">
+										<div class="tree-row">
+											<button type="button" class="sortable-handle" aria-label="Move Painting"></button>
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<span class="tree-label">Painting</span>
+											<div class="tree-actions dropdown">
+												<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Painting"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+												<ul class="dropdown-menu dropdown-menu-end">
+													<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+												</ul>
+											</div>
+										</div>
+										<ul class="tree-group sortable sortable-nested" role="group"></ul>
+									</li>
+									<li class="tree-item sortable-item" role="treeitem" data-id="production.maintenance" data-sortable-label="Maintenance">
+										<div class="tree-row">
+											<button type="button" class="sortable-handle" aria-label="Move Maintenance"></button>
+											<span class="tree-toggle" aria-hidden="true"></span>
+											<span class="tree-label">Maintenance</span>
+											<div class="tree-actions dropdown">
+												<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Maintenance"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+												<ul class="dropdown-menu dropdown-menu-end">
+													<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+													<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+												</ul>
+											</div>
+										</div>
+										<ul class="tree-group sortable sortable-nested" role="group"></ul>
+									</li>
+								</ul>
+							</li>
+							<li class="tree-item sortable-item" role="treeitem" data-id="hr" data-sortable-label="HR">
+								<div class="tree-row">
+									<button type="button" class="sortable-handle" aria-label="Move HR"></button>
+									<span class="tree-toggle" aria-hidden="true"></span>
+									<span class="tree-label">HR</span>
+									<div class="tree-actions dropdown">
+										<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of HR"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+										<ul class="dropdown-menu dropdown-menu-end">
+											<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+											<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+											<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+											<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+										</ul>
+									</div>
+								</div>
+								<ul class="tree-group sortable sortable-nested" role="group"></ul>
+							</li>
+							<li class="tree-item sortable-item" role="treeitem" data-id="safety" data-sortable-label="Safety">
+								<div class="tree-row">
+									<button type="button" class="sortable-handle" aria-label="Move Safety"></button>
+									<span class="tree-toggle" aria-hidden="true"></span>
+									<span class="tree-label">Safety</span>
+									<div class="tree-actions dropdown">
+										<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Safety"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+										<ul class="dropdown-menu dropdown-menu-end">
+											<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+											<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+											<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+											<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+										</ul>
+									</div>
+								</div>
+								<ul class="tree-group sortable sortable-nested" role="group"></ul>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-xl-5">
+					<div class="content-box h-100">
+						<p class="small text-body-secondary mb-2">Sent to the server (<code>SortableList.serialize()</code>)</p>
+						<pre class="small bg-body-tertiary rounded p-3 mb-0 overflow-auto" style="max-height: 24rem" id="demo-move-order"></pre>
+					</div>
+				</div>
+			</div>
+<!-- overlays -->
+<script type="module">
+	import { SortableList } from "./src/js/sortable.js";
+
+	// the tree as the server would get it: the parents by the nesting; Save is enabled by a change
+	const tree = document.getElementById('demo-move');
+	const save = document.getElementById('demo-move-save');
+	const showOrder = () => document.getElementById('demo-move-order').textContent = JSON.stringify(SortableList.serialize(tree), null, 1);
+	tree.addEventListener('change.bs.sortable', () => {
+		save.disabled = false;
+		showOrder();
+	});
+	save.addEventListener('click', () => save.disabled = true);
+	showOrder();
+</script>

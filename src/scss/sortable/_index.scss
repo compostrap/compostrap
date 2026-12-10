@@ -13,7 +13,8 @@
 // dragged stays in the list as a tinted place (sortable-placeholder) and a copy follows the pointer
 // (sortable-ghost); an item grabbed by the keyboard is tinted (sortable-grabbed). A list inside an item
 // (sortable-nested) is one level deeper, e.g. the links of a group of the menu; an empty list shows its
-// data-sortable-empty text, so there is a place to drop on.
+// data-sortable-empty text, so there is a place to drop on. data-sortable-depth on the outer list makes a tree of more
+// levels (every item has its list, an empty one is hidden).
 //
 
 // two columns of three dots
@@ -119,6 +120,7 @@ $-grip: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBo
 .sortable-active,
 .sortable-active * {
 	cursor: grabbing !important;
+	-webkit-user-select: none;
 	user-select: none;
 }
 
@@ -148,6 +150,43 @@ $-grip: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBo
 		padding: .625rem 1rem;
 		color: var(--bs-secondary-color);
 		content: attr(data-sortable-empty);
+	}
+}
+
+// a tree (data-sortable-depth): every item has its list, an empty one is hidden; an item goes into another by the
+// middle of its row, so no empty place to drop on is needed
+.sortable[data-sortable-depth] .sortable-nested:not(:has(> .sortable-item)) {
+	display: none;
+}
+
+// forced colors (the high contrast of Windows) take backgrounds and shadows away: the dots of the handle (a mask
+// filled by a background) keep their drawing in the color of a button, the focus and the grabbed item get a line
+@media (forced-colors: active) {
+	.sortable-handle {
+		&::before {
+			forced-color-adjust: none;
+			background-color: ButtonText;
+		}
+
+		&:hover::before,
+		&[aria-pressed='true']::before {
+			background-color: Highlight;
+		}
+
+		&:focus-visible {
+			outline: 2px solid Highlight;
+			outline-offset: 1px;
+		}
+	}
+
+	.sortable-placeholder,
+	.sortable-grabbed {
+		outline: 2px dashed Highlight;
+		outline-offset: -2px;
+	}
+
+	.sortable-grabbed {
+		outline-style: solid;
 	}
 }
 

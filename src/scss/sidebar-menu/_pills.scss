@@ -21,6 +21,12 @@ $text-start: var.$sm-link-padding-x + var.$sm-icon-width + var.$sm-icon-gap;
 		border-radius: var(--sm-pill-border-radius);
 	}
 
+	// in the part that scrolls the room of the scrollbar is on the right: a smaller inset there, so the pills stay about
+	// in the middle without a scrollbar and keep a gap to it with one
+	.scrollbar & .list-link {
+		margin-right: $inset * .5;
+	}
+
 	.list-hidden .list-link {
 		padding-top: $subpill-padding-y;
 		padding-bottom: $subpill-padding-y;
