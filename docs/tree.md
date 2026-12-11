@@ -7,7 +7,7 @@ A tree that opens and closes: the categories of documents, folders, a navigation
 - `tree` is the tree (role `tree` with an `aria-label`), `tree-item` an item (role `treeitem`), `tree-row` its row and `tree-group` the list of its children (role `group`), one step deeper under a guide line.
 - An item with children has `aria-expanded` (`true` open, `false` closed); the closed one hides its children. A leaf has none. The script keeps it in line with the children, so the server only draws the first state.
 - `tree-toggle` is the chevron (a `span` with `aria-hidden`, the item itself is what the keyboard reaches); right when closed, down when open. A leaf without it keeps its room, a leaf with it (one that may get children) hides it in its place.
-- In the row: `tree-icon` (a muted icon), `tree-label` (the name, cut with an ellipsis), any badge or text, `tree-actions` (buttons or a dropdown at the end of the row).
+- In the row: `tree-icon` (a muted icon), `tree-label` (the name, cut with an ellipsis), any badge or text (right after the name; a badge as those of the sidebar menu: `badge badge-sm badge-subtle theme-primary rounded-pill` for a count), `tree-actions` (buttons or a dropdown at the end of the row).
 - `tree-link` on the label makes the whole row a link; the chevron, a handle and the actions stay above it.
 - `aria-selected="true"` on an item draws its row in the pill of the current page of the sidebar menu (e.g. the category shown next to the tree); the hovered row has the pill of a hovered link.
 - `data-id` of an item names it for the remembered state and for `SortableList.serialize()`.
@@ -19,7 +19,7 @@ A tree that opens and closes: the categories of documents, folders, a navigation
 			<span class="tree-toggle" aria-hidden="true"></span>
 			<i class="bi bi-folder tree-icon" aria-hidden="true"></i>
 			<span class="tree-label">Quality</span>
-			<span class="badge badge-subtle">3</span>
+			<span class="badge badge-sm badge-subtle theme-primary rounded-pill">3</span>
 			<div class="tree-actions dropdown">…</div>
 		</div>
 		<ul class="tree-group" role="group">

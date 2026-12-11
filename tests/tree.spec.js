@@ -24,6 +24,39 @@ async function dragInto(page, id, target, fraction = 0.5) {
 }
 
 test.describe('tree', () => {
+	test('a badge stands right after the name, the actions at the end of the row; a long name is cut, not the badge', async ({ page, errors }) => {
+		await open(page, 'tree.html');
+		const tree = categories(page);
+		const measure = () => row(tree, 'quality').evaluate((element) => {
+			const box = (selector) => element.querySelector(selector).getBoundingClientRect();
+			const label = element.querySelector('.tree-label');
+			// the end of the text of the name (a label grown to the badge would have its box there too), or of its box
+			// when the name is cut
+			const text = document.createRange();
+			text.selectNodeContents(label);
+			const end = Math.min(text.getBoundingClientRect().right, box('.tree-label').right);
+			return {
+				gap: box('.badge').left - end,
+				badge: box('.badge').width,
+				actionsAtEnd: Math.round(element.getBoundingClientRect().right - box('.tree-actions').right),
+				cut: label.scrollWidth > label.clientWidth,
+			};
+		});
+
+		const short = await measure();
+		expect(short.gap).toBeCloseTo(6, 0); // --tree-gap
+		expect(short.actionsAtEnd).toBe(8); // the right padding of the row
+		expect(short.cut).toBe(false);
+
+		await row(tree, 'quality').locator('.tree-label').evaluate((label) => { label.textContent = 'Quality '.repeat(40); });
+		const long = await measure();
+		expect(long.cut).toBe(true);
+		expect(long.badge).toBe(short.badge);
+		expect(long.gap).toBeCloseTo(6, 0);
+		expect(long.actionsAtEnd).toBe(8);
+		expect(errors).toEqual([]);
+	});
+
 	test('a click on the chevron or the row opens and closes an item, not a click on its actions', async ({ page, errors }) => {
 		await open(page, 'tree.html');
 		const tree = categories(page);
